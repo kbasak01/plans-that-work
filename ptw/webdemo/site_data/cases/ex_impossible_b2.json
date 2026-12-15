@@ -1,0 +1,257 @@
+{
+ "slug": "ex_impossible_b2",
+ "task_id": "s100140-F1-1237650904",
+ "cell": "ex_impossible",
+ "group_title": "Impossible task: both refuse",
+ "drawn": "Randomly drawn from 41 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "infeasible",
+ "difficulty": null,
+ "instruction": "Place the blue bowl in the right area of the table.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "green",
+    "size": "large",
+    "pose": {
+     "x": -0.28,
+     "y": 0.1,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "blue",
+    "size": "medium",
+    "pose": {
+     "x": 0.52,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "green",
+    "size": "small",
+    "pose": {
+     "x": -0.22,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": -0.38,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": -0.36,
+     "y": 0.7,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": 0.32,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "bowl_1": "the large green bowl",
+  "bowl_2": "the blue bowl",
+  "bowl_3": "the small green bowl",
+  "box_1": "the orange box",
+  "cup_1": "the black cup",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_impossible_b2_user.jpg",
+  "top": "data/img/ex_impossible_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "no_space",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"no_space\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "no_space",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"no_space\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_ik_pick",
+     "reason": "pick bowl_2: no IK solution for any of 8 grasps at its current pose"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_2",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_2\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the blue bowl to the right side of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": 0,
+    "caption": "The arm cannot reach the blue bowl.",
+    "culprit": "bowl_2"
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible_b2/qwen.json"
+  }
+ },
+ "why_impossible": "Impossible: the arm can never reach the blue bowl."
+}

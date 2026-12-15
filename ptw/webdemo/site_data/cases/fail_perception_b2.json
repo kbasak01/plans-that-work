@@ -1,0 +1,379 @@
+{
+ "slug": "fail_perception_b2",
+ "task_id": "s100097-F1-1073262112",
+ "cell": "fail_perception",
+ "group_title": "RL misreads the scene",
+ "drawn": "Randomly drawn from 20 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d1",
+ "instruction": "Place the medium green block on top of the plate.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "green",
+    "size": "small",
+    "pose": {
+     "x": -0.24,
+     "y": 0.56,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "white",
+    "size": "large",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.05,
+     "yaw": 0.0
+    },
+    "support": "block_3"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "green",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_4",
+    "category": "block",
+    "color": "yellow",
+    "size": "medium",
+    "pose": {
+     "x": -0.2,
+     "y": 0.74,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "orange",
+    "size": "small",
+    "pose": {
+     "x": -0.46,
+     "y": 0.14,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "red",
+    "size": "default",
+    "pose": {
+     "x": -0.32,
+     "y": 0.76,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": -0.28,
+     "y": 0.12,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": []
+ },
+ "names": {
+  "block_1": "the small green block",
+  "block_2": "the white block",
+  "block_3": "the medium green block",
+  "block_4": "the yellow block",
+  "bowl_1": "the orange bowl",
+  "cup_1": "the red cup",
+  "plate_1": "the blue plate"
+ },
+ "images": {
+  "user": "data/img/fail_perception_b2_user.jpg",
+  "top": "data/img/fail_perception_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "placement_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place block_2: no placement behind block_4"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "block_4"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"block_4\"}},{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white block behind the yellow block.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the medium green block onto the blue plate.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot behind the yellow block.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "visual_grounding",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 to region right: pass with top_yaw0 at (0.24, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 on plate_1: pass with top_yaw0 at (-0.28, 0.13, yaw 90) on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white block to the right side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the small green block onto the blue plate.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but it mixes up the small green block and the medium green block, so the goal is not met.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_3",
+     "reason": "pick block_3: covered by block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the medium green block onto the blue plate.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The medium green block cannot be picked up: the white block is on top of it.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_3"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_3"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b2/qwen.json"
+  }
+ }
+}

@@ -1,0 +1,352 @@
+{
+ "slug": "pair_freeform_b1",
+ "task_id": "s300008-F1-0882874975",
+ "cell": "pair_freeform",
+ "group_title": "RL fixes it: free-form wording",
+ "drawn": "Randomly drawn from 8 held-out free-form tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "heldout_human",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Red bowl in front of the yellow one.",
+ "instruction_source": "llm_freeform",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "red",
+    "size": "small",
+    "pose": {
+     "x": 0.28,
+     "y": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "black",
+    "size": "medium",
+    "pose": {
+     "x": 0.18,
+     "y": 0.64,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "yellow",
+    "size": "medium",
+    "pose": {
+     "x": 0.02,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": 0.4,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.26,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 45.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "bowl_1": "the red bowl",
+  "bowl_2": "the black bowl",
+  "bowl_3": "the yellow bowl",
+  "box_1": "the green box",
+  "laptop_1": "the laptop"
+ },
+ "images": {
+  "user": "data/img/pair_freeform_b1_user.jpg",
+  "top": "data/img/pair_freeform_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "placement_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place bowl_2: no placement behind bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_2",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_3"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_3\"}},{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black bowl behind the yellow bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the red bowl in front of the yellow bowl.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot behind the yellow bowl.",
+    "culprit": "bowl_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_2 to region left: pass with top_yaw0 at (-0.46, 0.46, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in_front_of bowl_3: pass with top_yaw90 at (-0.10, 0.44, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_2",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_2\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black bowl to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the red bowl in front of the yellow bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in_front_of bowl_3: pass with top_yaw90 at (-0.10, 0.44, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the red bowl in front of the yellow bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform_b1/qwen.json"
+  }
+ }
+}

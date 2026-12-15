@@ -1,0 +1,376 @@
+{
+ "slug": "fail_perception",
+ "task_id": "s100028-F2-1492323036",
+ "cell": "fail_perception",
+ "group_title": "RL misreads the scene",
+ "drawn": "Randomly drawn from 20 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Stack all the blocks with the largest at the bottom.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "green",
+    "size": "large",
+    "pose": {
+     "x": 0.28,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "orange",
+    "size": "medium",
+    "pose": {
+     "x": -0.12,
+     "y": 0.52,
+     "z": 0.04,
+     "yaw": 0.0
+    },
+    "support": "block_3"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "yellow",
+    "size": "small",
+    "pose": {
+     "x": -0.12,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "red",
+    "size": "default",
+    "pose": {
+     "x": 0.46,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": 0.36,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.12,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the green block",
+  "block_2": "the orange block",
+  "block_3": "the yellow block",
+  "cup_1": "the red cup",
+  "plate_1": "the blue plate",
+  "laptop_1": "the laptop"
+ },
+ "images": {
+  "user": "data/img/fail_perception_user.jpg",
+  "top": "data/img/fail_perception_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "visual_grounding",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 on block_3: pass with top_yaw0 at (-0.12, 0.52, yaw 0) on block_3"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 on block_2: pass with top_yaw0 at (-0.12, 0.52, yaw 0) on block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "block_3"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "on",
+      "target": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"block_3\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange block onto the yellow block.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the green block onto the orange block.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but it mixes up the green block and the yellow block, so the goal is not met.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "visual_grounding",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 on block_3: pass with top_yaw0 at (-0.12, 0.52, yaw 0) on block_3"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 on block_2: pass with top_yaw0 at (-0.12, 0.52, yaw 0) on block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "block_3"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "on",
+      "target": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"block_3\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange block onto the yellow block.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the green block onto the orange block.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but it mixes up the green block and the yellow block, so the goal is not met.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_3",
+     "reason": "pick block_3: covered by block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "on",
+      "target": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the yellow block onto the orange block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The yellow block cannot be picked up: the orange block is on top of it.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_3"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_3"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception/qwen.json"
+  }
+ }
+}

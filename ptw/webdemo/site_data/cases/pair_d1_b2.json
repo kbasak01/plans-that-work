@@ -1,0 +1,406 @@
+{
+ "slug": "pair_d1_b2",
+ "task_id": "s100088-F1-1365191639",
+ "cell": "pair_d1",
+ "group_title": "RL fixes it: one object in the way",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "backup",
+ "draw_index": 3,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d1",
+ "instruction": "Put the red block on top of the plate.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "orange",
+    "size": "small",
+    "pose": {
+     "x": 0.1,
+     "y": 0.7,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "red",
+    "size": "medium",
+    "pose": {
+     "x": -0.06,
+     "y": 0.08,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "yellow",
+    "size": "small",
+    "pose": {
+     "x": 0.46,
+     "y": 0.06,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "purple",
+    "size": "medium",
+    "pose": {
+     "x": 0.48,
+     "y": 0.68,
+     "z": 0.02,
+     "yaw": 0.0
+    },
+    "support": "plate_1"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": 0.52,
+     "y": 0.16,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": 0.48,
+     "y": 0.68,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": []
+ },
+ "names": {
+  "block_1": "the orange block",
+  "block_2": "the red block",
+  "block_3": "the yellow block",
+  "bowl_1": "the purple bowl",
+  "cup_1": "the black cup",
+  "plate_1": "the purple plate"
+ },
+ "images": {
+  "user": "data/img/pair_d1_b2_user.jpg",
+  "top": "data/img/pair_d1_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "placement_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place bowl_1: no placement behind block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "block_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "relative",
+      "relation": "right_of",
+      "anchor": "block_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"block_1\"}},{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"right_of\",\"anchor\":\"block_1\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple bowl behind the orange block.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the purple plate to the right of the orange block.",
+      "mark": "skipped",
+      "symbol": "–"
+     },
+     {
+      "text": "Move the red block onto the purple plate.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot behind the orange block.",
+    "culprit": "bowl_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 to region left: pass with top_yaw0 at (-0.46, 0.46, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 to region right: pass with top_yaw0 at (0.24, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 on plate_1: pass with top_yaw0 at (0.48, 0.68, yaw 0) on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple bowl to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the orange block to the right side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the red block onto the purple plate.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place block_2: no placement on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the red block onto the purple plate.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot on the purple plate.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b2/qwen.json"
+  }
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "slug": "fail_impossible_b2",
+ "task_id": "s100127-F1-0082741221",
+ "cell": "fail_impossible",
+ "group_title": "Impossible task: RL tries anyway",
+ "drawn": "Randomly drawn from 13 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "infeasible",
+ "difficulty": null,
+ "instruction": "Move the box to the front edge of the table.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "orange",
+    "size": "large",
+    "pose": {
+     "x": 0.08,
+     "y": 0.64,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "yellow",
+    "size": "medium",
+    "pose": {
+     "x": 0.32,
+     "y": 0.24,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": 0.38,
+     "y": 0.58,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": 0.18,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.28,
+     "y": 0.3,
+     "z": 0.0,
+     "yaw": 135.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.18,
+     "y": 0.66,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the orange block",
+  "block_2": "the yellow block",
+  "box_1": "the orange box",
+  "cup_1": "the black cup",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_impossible_b2_user.jpg",
+  "top": "data/img/fail_impossible_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "no_space",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"no_space\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place box_1: no placement in region user_edge"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "box_1",
+     "destination": {
+      "type": "region",
+      "region": "user_edge"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"box_1\",\"destination\":{\"type\":\"region\",\"region\":\"user_edge\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange box to the near edge of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": 0,
+    "caption": "There is no free spot at the near edge of the table.",
+    "culprit": "box_1"
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move box_1 in_front_of cup_1: pass with top_yaw0 at (0.04, 0.48, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "box_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "cup_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"box_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"cup_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange box in front of the black cup.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": null,
+    "caption": "The task is impossible, but the model tries anyway.",
+    "culprit": null
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible_b2/qwen.json"
+  }
+ },
+ "why_impossible": "Impossible: there is not enough free space for the orange box."
+}

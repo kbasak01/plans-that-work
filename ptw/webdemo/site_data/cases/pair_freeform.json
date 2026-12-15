@@ -1,0 +1,409 @@
+{
+ "slug": "pair_freeform",
+ "task_id": "s300017-F1-2139452572",
+ "cell": "pair_freeform",
+ "group_title": "RL fixes it: free-form wording",
+ "drawn": "Randomly drawn from 8 held-out free-form tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "heldout_human",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Honestly, I'd like the orange bowl sitting just to the right of the smaller yellow bowl.",
+ "instruction_source": "llm_freeform",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "yellow",
+    "size": "large",
+    "pose": {
+     "x": 0.22,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "yellow",
+    "size": "small",
+    "pose": {
+     "x": 0.04,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "orange",
+    "size": "small",
+    "pose": {
+     "x": -0.08,
+     "y": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": 0.24,
+     "y": 0.68,
+     "z": 0.02,
+     "yaw": 0.0
+    },
+    "support": "plate_1"
+   },
+   {
+    "id": "cup_2",
+    "category": "cup",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.52,
+     "y": 0.3,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": 0.24,
+     "y": 0.68,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": []
+ },
+ "names": {
+  "bowl_1": "the large yellow bowl",
+  "bowl_2": "the small yellow bowl",
+  "bowl_3": "the orange bowl",
+  "cup_1": "the blue cup",
+  "cup_2": "the yellow cup",
+  "plate_1": "the orange plate"
+ },
+ "images": {
+  "user": "data/img/pair_freeform_user.jpg",
+  "top": "data/img/pair_freeform_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move cup_1 behind bowl_2: pass with top_yaw0 at (-0.10, 0.74, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place bowl_3: no placement right_of bowl_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "cup_1",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_2"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_3",
+     "destination": {
+      "type": "relative",
+      "relation": "right_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"cup_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_2\"}},{\"action\":\"move\",\"object\":\"bowl_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"right_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the blue cup behind the small yellow bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the orange bowl to the right of the small yellow bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 1,
+    "caption": "There is no free spot to the right of the small yellow bowl.",
+    "culprit": "bowl_3"
+   },
+   "badge": {
+    "text": "Fails at step 2",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move cup_1 to region left: pass with side_yaw90 at (-0.50, 0.50, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move plate_1 to region left: pass with edge_yaw0 at (-0.36, 0.44, yaw 0) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_3 right_of bowl_2: pass with top_yaw0 at (0.18, 0.74, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "cup_1",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_3",
+     "destination": {
+      "type": "relative",
+      "relation": "right_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"cup_1\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"bowl_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"right_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the blue cup to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the orange plate to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the orange bowl to the right of the small yellow bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place bowl_3: no placement right_of bowl_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_3",
+     "destination": {
+      "type": "relative",
+      "relation": "right_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"right_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange bowl to the right of the small yellow bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot to the right of the small yellow bowl.",
+    "culprit": "bowl_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_freeform/qwen.json"
+  }
+ }
+}

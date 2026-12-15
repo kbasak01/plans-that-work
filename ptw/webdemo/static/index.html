@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Scripts from this origin only, plus the inline import map below by its hash. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rfCphWFF1C5JgiKUclKUCTZPewgOKx89qaGfFOBVU+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Plans That Work · Playground</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/",
+    "three/examples/jsm/": "./vendor/three/examples/jsm/",
+    "urdf-loader": "./vendor/urdf-loader/URDFLoader.js"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Plans That Work <span>· Playground</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="gallery" class="on">Gallery</button>
+    <button data-tab="build">Build a scene</button>
+    <button data-tab="challenge">Challenge</button>
+  </nav>
+  <div class="score" id="score" title="Your session only, not an evaluation"></div>
+</header>
+<div class="note" id="demo-note">
+  <b>Demo only, not results.</b> Reported numbers are in the paper.
+  <span class="sep">·</span> Simulation: motion-planner replay of the verifier's own trajectories, no physics.
+</div>
+
+<main id="view-gallery" class="view">
+  <aside class="cases" id="cases"><div class="loading">Loading cases…</div></aside>
+  <section class="stage" id="stage">
+    <div class="taskbar">
+      <div class="instr" id="instr">Pick a case on the left.</div>
+      <div class="possible" id="possible"></div>
+    </div>
+    <div id="challenge-result"></div>
+    <div class="case-note" id="case-note"></div>
+    <div class="toolbar">
+      <div class="views" id="views"></div>
+      <div class="group"><span class="lbl">Camera</span>
+        <button data-cam="front" class="on">Front</button>
+        <button data-cam="user" title="The camera of the model's input image">Model's view</button>
+        <button data-cam="top">Top</button>
+        <button data-cam="robot">Robot</button>
+        <button data-cam="orbit">Orbit</button>
+        <label class="chk"><input type="checkbox" id="linkcams" checked> link</label>
+      </div>
+      <div class="group" id="planner-toggles"><span class="lbl">Planners</span></div>
+    </div>
+    <div class="panes" id="panes"></div>
+    <div class="transport">
+      <button id="restart" title="Restart">⏮</button>
+      <button id="prev" title="Previous step">◀︎</button>
+      <button id="play" class="play" title="Play / pause (space)">▶</button>
+      <button id="next" title="Next step">▶︎|</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0">
+      <span class="stepno" id="stepno">–</span>
+      <div class="group"><span class="lbl">Speed</span>
+        <button data-speed="1">1×</button><button data-speed="2" class="on">2×</button><button data-speed="4">4×</button>
+      </div>
+      <div class="group"><span class="lbl">Sync</span>
+        <button data-sync="step" class="on" title="Every planner starts step k together">by step</button>
+        <button data-sync="clock" title="Each planner at its own pace">clock</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="view-live" class="view hidden">
+  <section class="live-off" id="live-off">
+    <h2>Live mode runs on the project desktop</h2>
+    <p>Building your own scene needs the trained models on a GPU and the real MoveIt verifier, so it is only available
+      when the demo server runs with <code>make webdemo-live</code>. The gallery works everywhere.</p>
+  </section>
+  <section class="live hidden" id="live"></section>
+</main>
+
+<div class="modal hidden" id="modal"><img id="modal-img" alt=""><div class="cap" id="modal-cap"></div></div>
+<footer class="foot">
+  Plans That Work (CMSC848K). Gallery cases are random draws (fixed seed) from the test set and the held-out free-form set, shown with every
+  planner's scored verdict from the real MoveIt verifier. Panda model: moveit_resources panda_description 3.1.0 (Apache-2.0, adapted from franka_ros).
+  three.js (MIT), urdf-loader (Apache-2.0).
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

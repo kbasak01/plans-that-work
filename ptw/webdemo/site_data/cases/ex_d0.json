@@ -1,0 +1,350 @@
+{
+ "slug": "ex_d0",
+ "task_id": "s100135-F1-0483422323",
+ "cell": "ex_d0",
+ "group_title": "RL succeeds: nothing in the way",
+ "drawn": "Randomly drawn from 288 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Place the green cup into the tray.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "purple",
+    "size": "large",
+    "pose": {
+     "x": -0.14,
+     "y": 0.36,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "black",
+    "size": "medium",
+    "pose": {
+     "x": 0.56,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": -0.48,
+     "y": 0.24,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": -0.22,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_2",
+    "category": "cup",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": -0.5,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_3",
+    "category": "cup",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": 0.0,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "white",
+    "size": "default",
+    "pose": {
+     "x": -0.38,
+     "y": 0.4,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.02,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the purple block",
+  "block_2": "the black block",
+  "box_1": "the orange box",
+  "cup_1": "the purple cup",
+  "cup_2": "the green cup",
+  "cup_3": "the blue cup",
+  "plate_1": "the white plate",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_d0_user.jpg",
+  "top": "data/img/ex_d0_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move cup_2 in tray_1: pass with top_yaw0 at (-0.12, 0.24, yaw 0) on tray_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "cup_2",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"cup_2\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green cup into the tray.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move cup_2 in tray_1: pass with top_yaw0 at (-0.12, 0.24, yaw 0) on tray_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "cup_2",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"cup_2\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green cup into the tray.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "goal_interpretation",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "role_forbidden:cup on tray",
+     "reason": "place cup_2: tray_1 cannot receive cup_2 with `on` (cup on tray)"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "cup_2",
+     "destination": {
+      "type": "on",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"cup_2\",\"destination\":{\"type\":\"on\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green cup onto the tray.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The tray cannot hold the green cup.",
+    "culprit": "cup_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "role_forbidden:cup on tray"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "role_forbidden:cup on tray"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0/qwen.json"
+  }
+ }
+}

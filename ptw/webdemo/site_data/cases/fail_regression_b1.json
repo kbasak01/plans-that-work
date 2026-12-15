@@ -1,0 +1,361 @@
+{
+ "slug": "fail_regression_b1",
+ "task_id": "s100034-F1-2018158336",
+ "cell": "fail_regression",
+ "group_title": "Where RL gets worse",
+ "drawn": "Randomly drawn from 16 test tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Place the medium orange block onto the plate.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "orange",
+    "size": "large",
+    "pose": {
+     "x": 0.24,
+     "y": 0.08,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "red",
+    "size": "small",
+    "pose": {
+     "x": 0.32,
+     "y": 0.2,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "orange",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_4",
+    "category": "block",
+    "color": "blue",
+    "size": "large",
+    "pose": {
+     "x": -0.34,
+     "y": 0.64,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_5",
+    "category": "block",
+    "color": "yellow",
+    "size": "medium",
+    "pose": {
+     "x": 0.02,
+     "y": 0.74,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": -0.44,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": 0.26,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": 0.26,
+     "y": 0.62,
+     "z": 0.0,
+     "yaw": 90.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.24,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 90.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the large orange block",
+  "block_2": "the red block",
+  "block_3": "the medium orange block",
+  "block_4": "the blue block",
+  "block_5": "the yellow block",
+  "cup_1": "the purple cup",
+  "plate_1": "the purple plate",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_regression_b1_user.jpg",
+  "top": "data/img/fail_regression_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 on plate_1: pass with top_yaw45 at (0.26, 0.34, yaw 0) on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the medium orange block onto the purple plate.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_regression_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "grasp_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_ik_pick",
+     "reason": "pick block_1: no IK solution for any of 8 grasps at its current pose"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the large orange block onto the purple plate.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The arm cannot reach the large orange block.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_regression_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 on plate_1: pass with top_yaw45 at (0.26, 0.34, yaw 0) on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the medium orange block onto the purple plate.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_regression_b1/qwen.json"
+  }
+ }
+}

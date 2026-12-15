@@ -1,0 +1,377 @@
+{
+ "slug": "ex_d1_b1",
+ "task_id": "s100187-F1-0624462562",
+ "cell": "ex_d1",
+ "group_title": "RL succeeds: one object in the way",
+ "drawn": "Randomly drawn from 74 test tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d1",
+ "instruction": "Move the black block inside the tray.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "yellow",
+    "size": "small",
+    "pose": {
+     "x": -0.3,
+     "y": 0.08,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "red",
+    "size": "large",
+    "pose": {
+     "x": 0.04,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "green",
+    "size": "large",
+    "pose": {
+     "x": -0.06,
+     "y": 0.52,
+     "z": 0.06,
+     "yaw": 90.0
+    },
+    "support": "block_4"
+   },
+   {
+    "id": "block_4",
+    "category": "block",
+    "color": "black",
+    "size": "large",
+    "pose": {
+     "x": -0.06,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_5",
+    "category": "block",
+    "color": "blue",
+    "size": "large",
+    "pose": {
+     "x": -0.02,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "yellow",
+    "size": "large",
+    "pose": {
+     "x": -0.44,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": 0.08,
+     "y": 0.14,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.28,
+     "y": 0.58,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the yellow block",
+  "block_2": "the red block",
+  "block_3": "the green block",
+  "block_4": "the black block",
+  "block_5": "the blue block",
+  "bowl_1": "the yellow bowl",
+  "cup_1": "the green cup",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_d1_b1_user.jpg",
+  "top": "data/img/ex_d1_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_4",
+     "reason": "pick block_4: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block into the tray.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The black block cannot be picked up: the green block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d1_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 to region left: pass with top_yaw0 at (-0.52, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_4 in tray_1: pass with top_yaw0 at (-0.36, 0.66, yaw 0) on tray_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green block to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the black block into the tray.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d1_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_4",
+     "reason": "pick block_4: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "on",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"on\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block onto the tray.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The black block cannot be picked up: the green block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d1_b1/qwen.json"
+  }
+ }
+}

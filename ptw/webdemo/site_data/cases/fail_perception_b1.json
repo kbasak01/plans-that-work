@@ -1,0 +1,375 @@
+{
+ "slug": "fail_perception_b1",
+ "task_id": "s100149-F3-0800889142",
+ "cell": "fail_perception",
+ "group_title": "RL misreads the scene",
+ "drawn": "Randomly drawn from 20 test tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Put the medium bowl inside the large bowl.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "black",
+    "size": "small",
+    "pose": {
+     "x": 0.22,
+     "y": 0.4,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "blue",
+    "size": "medium",
+    "pose": {
+     "x": 0.04,
+     "y": 0.42,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "blue",
+    "size": "large",
+    "pose": {
+     "x": 0.2,
+     "y": 0.7,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.48,
+     "y": 0.66,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_2",
+    "category": "box",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": -0.22,
+     "y": 0.68,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_3",
+    "category": "box",
+    "color": "white",
+    "size": "default",
+    "pose": {
+     "x": 0.4,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": 0.04,
+     "y": 0.68,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_2",
+    "category": "cup",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": -0.5,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.3,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 90.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": 0.32,
+     "y": 0.2,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "bowl_1": "the black bowl",
+  "bowl_2": "the medium blue bowl",
+  "bowl_3": "the large blue bowl",
+  "box_1": "the yellow box",
+  "box_2": "the green box",
+  "box_3": "the white box",
+  "cup_1": "the blue cup",
+  "cup_2": "the black cup",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_perception_b1_user.jpg",
+  "top": "data/img/fail_perception_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "visual_grounding",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in bowl_3: pass with top_yaw0 at (0.20, 0.70, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black bowl into the large blue bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but it mixes up the black bowl and the medium blue bowl, so the goal is not met.",
+    "culprit": "bowl_1"
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "visual_grounding",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in bowl_3: pass with top_yaw0 at (0.20, 0.70, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black bowl into the large blue bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but it mixes up the black bowl and the medium blue bowl, so the goal is not met.",
+    "culprit": "bowl_1"
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_2 in bowl_3: pass with top_yaw90 at (0.20, 0.70, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_2",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_2\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the medium blue bowl into the large blue bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_perception_b1/qwen.json"
+  }
+ }
+}

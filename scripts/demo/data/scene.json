@@ -1,0 +1,86 @@
+{
+ "scene_id": "demo",
+ "split": "demo",
+ "seed": 0,
+ "objects": [
+  {
+   "id": "block_1",
+   "category": "block",
+   "color": "red",
+   "size": "large",
+   "pose": {
+    "x": -0.05,
+    "y": 0.52,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  },
+  {
+   "id": "block_2",
+   "category": "block",
+   "color": "blue",
+   "size": "medium",
+   "pose": {
+    "x": 0.22,
+    "y": 0.36,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  },
+  {
+   "id": "block_3",
+   "category": "block",
+   "color": "yellow",
+   "size": "small",
+   "pose": {
+    "x": 0.3,
+    "y": 0.22,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  },
+  {
+   "id": "box_1",
+   "category": "box",
+   "color": "orange",
+   "size": "default",
+   "pose": {
+    "x": -0.11,
+    "y": 0.44,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  },
+  {
+   "id": "cup_1",
+   "category": "cup",
+   "color": "green",
+   "size": "default",
+   "pose": {
+    "x": -0.4,
+    "y": 0.22,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  },
+  {
+   "id": "box_2",
+   "category": "box",
+   "color": "purple",
+   "size": "default",
+   "pose": {
+    "x": 0.06,
+    "y": 0.545,
+    "z": 0.0,
+    "yaw": 0.0
+   },
+   "support": "table"
+  }
+ ],
+ "fixtures": []
+}

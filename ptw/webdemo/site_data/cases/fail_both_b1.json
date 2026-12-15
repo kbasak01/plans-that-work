@@ -1,0 +1,377 @@
+{
+ "slug": "fail_both_b1",
+ "task_id": "s100193-F1-0029122021",
+ "cell": "fail_both",
+ "group_title": "Both fine-tuned models fail",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d2",
+ "instruction": "Put the medium green block in the center area of the table.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "green",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "green",
+    "size": "small",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.05,
+     "yaw": 0.0
+    },
+    "support": "block_1"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "red",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.09,
+     "yaw": 0.0
+    },
+    "support": "block_2"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": 0.52,
+     "y": 0.22,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": 0.2,
+     "y": 0.22,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.24,
+     "y": 0.26,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the medium green block",
+  "block_2": "the small green block",
+  "block_3": "the red block",
+  "cup_1": "the orange cup",
+  "plate_1": "the black plate",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_both_b1_user.jpg",
+  "top": "data/img/fail_both_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "goal_interpretation",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 behind block_1: pass with top_yaw0 at (-0.56, 0.60, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 to region center: pass with top_yaw0 at (-0.12, 0.52, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "block_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"block_1\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the red block behind the medium green block.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the small green block to the middle of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": null,
+    "caption": "Every step works, but the goal is not met.",
+    "culprit": null
+   },
+   "badge": {
+    "text": "Goal not met",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 to region right: pass with top_yaw0 at (0.24, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_1",
+     "reason": "pick block_1: covered by block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the red block to the right side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the medium green block to the middle of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 1,
+    "caption": "The medium green block cannot be picked up: the small green block is on top of it.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 2",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "covered:block_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "covered:block_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_2",
+     "reason": "pick block_2: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the small green block to the middle of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The small green block cannot be picked up: the red block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b1/qwen.json"
+  }
+ }
+}

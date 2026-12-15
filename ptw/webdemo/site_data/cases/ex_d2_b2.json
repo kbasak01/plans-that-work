@@ -1,0 +1,449 @@
+{
+ "slug": "ex_d2_b2",
+ "task_id": "s100144-F1-1587719660",
+ "cell": "ex_d2",
+ "group_title": "RL succeeds: two objects in the way",
+ "drawn": "Randomly drawn from 47 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d2",
+ "instruction": "Put the green block to the left of the box.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "black",
+    "size": "medium",
+    "pose": {
+     "x": -0.12,
+     "y": 0.52,
+     "z": 0.08,
+     "yaw": 0.0
+    },
+    "support": "block_3"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "green",
+    "size": "small",
+    "pose": {
+     "x": -0.12,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "blue",
+    "size": "small",
+    "pose": {
+     "x": -0.12,
+     "y": 0.52,
+     "z": 0.04,
+     "yaw": 0.0
+    },
+    "support": "block_2"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "blue",
+    "size": "small",
+    "pose": {
+     "x": 0.46,
+     "y": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "black",
+    "size": "large",
+    "pose": {
+     "x": 0.48,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": 0.04,
+     "y": 0.7,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": 0.12,
+     "y": 0.22,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the black block",
+  "block_2": "the green block",
+  "block_3": "the blue block",
+  "bowl_1": "the blue bowl",
+  "bowl_2": "the black bowl",
+  "box_1": "the yellow box",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_d2_b2_user.jpg",
+  "top": "data/img/ex_d2_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 behind bowl_1: pass with top_yaw0 at (0.32, 0.60, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 behind bowl_1: pass with top_yaw45 at (0.38, 0.60, yaw 45) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 left_of box_1: pass with top_yaw45 at (-0.10, 0.76, yaw 45) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "relative",
+      "relation": "left_of",
+      "anchor": "box_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_1\"}},{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_1\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"left_of\",\"anchor\":\"box_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block behind the blue bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the blue block behind the blue bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the green block to the left of the yellow box.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d2_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 to region right: pass with top_yaw0 at (0.24, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 to region left: pass with top_yaw0 at (-0.52, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 left_of box_1: pass with top_yaw45 at (-0.10, 0.76, yaw 45) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "relative",
+      "relation": "left_of",
+      "anchor": "box_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"left_of\",\"anchor\":\"box_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block to the right side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the blue block to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the green block to the left of the yellow box.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d2_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_2",
+     "reason": "pick block_2: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "relative",
+      "relation": "left_of",
+      "anchor": "box_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"left_of\",\"anchor\":\"box_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green block to the left of the yellow box.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The green block cannot be picked up: the blue block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d2_b2/qwen.json"
+  }
+ }
+}

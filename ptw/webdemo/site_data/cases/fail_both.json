@@ -1,0 +1,362 @@
+{
+ "slug": "fail_both",
+ "task_id": "s100013-F2-0687303839",
+ "cell": "fail_both",
+ "group_title": "Both fine-tuned models fail",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d2",
+ "instruction": "Put the purple block onto the medium block.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "black",
+    "size": "small",
+    "pose": {
+     "x": 0.26,
+     "y": 0.52,
+     "z": 0.04,
+     "yaw": 0.0
+    },
+    "support": "block_4"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "green",
+    "size": "large",
+    "pose": {
+     "x": -0.02,
+     "y": 0.54,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "orange",
+    "size": "large",
+    "pose": {
+     "x": 0.26,
+     "y": 0.52,
+     "z": 0.08,
+     "yaw": 0.0
+    },
+    "support": "block_1"
+   },
+   {
+    "id": "block_4",
+    "category": "block",
+    "color": "purple",
+    "size": "small",
+    "pose": {
+     "x": 0.26,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_5",
+    "category": "block",
+    "color": "black",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.42,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "blue",
+    "size": "small",
+    "pose": {
+     "x": 0.52,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": 0.14,
+     "y": 0.74,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.38,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 135.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": 0.02,
+     "y": 0.14,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the small black block",
+  "block_2": "the green block",
+  "block_3": "the orange block",
+  "block_4": "the purple block",
+  "block_5": "the medium black block",
+  "bowl_1": "the blue bowl",
+  "box_1": "the orange box",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_both_user.jpg",
+  "top": "data/img/fail_both_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_4",
+     "reason": "pick block_4: covered by block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "on",
+      "target": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple block onto the green block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The purple block cannot be picked up: the small black block is on top of it.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_4",
+     "reason": "pick block_4: covered by block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "on",
+      "target": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple block onto the green block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The purple block cannot be picked up: the small black block is on top of it.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_4",
+     "reason": "pick block_4: covered by block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_4",
+     "destination": {
+      "type": "relative",
+      "relation": "left_of",
+      "anchor": "block_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_4\",\"destination\":{\"type\":\"relative\",\"relation\":\"left_of\",\"anchor\":\"block_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple block to the left of the green block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The purple block cannot be picked up: the small black block is on top of it.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_4"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both/qwen.json"
+  }
+ }
+}

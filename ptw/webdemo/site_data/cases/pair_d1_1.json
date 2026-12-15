@@ -1,0 +1,377 @@
+{
+ "slug": "pair_d1_1",
+ "task_id": "s100157-F1-0381369578",
+ "cell": "pair_d1",
+ "group_title": "RL fixes it: one object in the way",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d1",
+ "instruction": "Put the yellow block on the plate.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "blue",
+    "size": "small",
+    "pose": {
+     "x": -0.52,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "yellow",
+    "size": "medium",
+    "pose": {
+     "x": 0.12,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "black",
+    "size": "medium",
+    "pose": {
+     "x": 0.12,
+     "y": 0.52,
+     "z": 0.05,
+     "yaw": 0.0
+    },
+    "support": "block_2"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "blue",
+    "size": "medium",
+    "pose": {
+     "x": -0.04,
+     "y": 0.26,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": 0.4,
+     "y": 0.08,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": 0.1,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": -0.02,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": 0.38,
+     "y": 0.48,
+     "z": 0.0,
+     "yaw": 90.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the blue block",
+  "block_2": "the yellow block",
+  "block_3": "the black block",
+  "bowl_1": "the blue bowl",
+  "box_1": "the green box",
+  "cup_1": "the blue cup",
+  "plate_1": "the black plate",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/pair_d1_1_user.jpg",
+  "top": "data/img/pair_d1_1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_2",
+     "reason": "pick block_2: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the yellow block onto the black plate.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The yellow block cannot be picked up: the black block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_1/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 to region left: pass with top_yaw45 at (-0.46, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 on plate_1: pass with top_yaw0 at (-0.02, 0.50, yaw 135) on plate_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the yellow block onto the black plate.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_2",
+     "reason": "pick block_2: covered by block_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "plate_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"plate_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the yellow block onto the black plate.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The yellow block cannot be picked up: the black block is on top of it.",
+    "culprit": "block_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_2"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_1/qwen.json"
+  }
+ }
+}

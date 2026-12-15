@@ -1,0 +1,388 @@
+{
+ "slug": "pair_d1_b1",
+ "task_id": "s100037-F2-1981657412",
+ "cell": "pair_d1",
+ "group_title": "RL fixes it: one object in the way",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d1",
+ "instruction": "Stack all the blocks with the largest at the bottom.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "orange",
+    "size": "medium",
+    "pose": {
+     "x": -0.52,
+     "y": 0.68,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "blue",
+    "size": "small",
+    "pose": {
+     "x": -0.04,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "green",
+    "size": "medium",
+    "pose": {
+     "x": 0.46,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "red",
+    "size": "medium",
+    "pose": {
+     "x": -0.46,
+     "y": 0.46,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "red",
+    "size": "default",
+    "pose": {
+     "x": 0.04,
+     "y": 0.5,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_2",
+    "category": "box",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": 0.4,
+     "y": 0.06,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": 0.32,
+     "y": 0.48,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": -0.28,
+     "y": 0.26,
+     "z": 0.0,
+     "yaw": 45.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.24,
+     "y": 0.66,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the orange block",
+  "block_2": "the blue block",
+  "bowl_1": "the green bowl",
+  "bowl_2": "the red bowl",
+  "box_1": "the red box",
+  "box_2": "the purple box",
+  "plate_1": "the green plate",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/pair_d1_b1_user.jpg",
+  "top": "data/img/pair_d1_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "grasp_collision:box_1",
+     "reason": "pick block_2: every grasp blocked (box_1 ×8)"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "block_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"block_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the blue block onto the orange block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The gripper would hit the red box.",
+    "culprit": "box_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "grasp_collision:box_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "grasp_collision:box_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move box_1 to region left: pass with top_yaw0 at (-0.50, 0.32, yaw 90) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 on block_1: pass with top_yaw0 at (-0.52, 0.68, yaw 0) on block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "box_1",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "block_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"box_1\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"block_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the red box to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the blue block onto the orange block.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "grasp_collision:box_1",
+     "reason": "pick block_2: every grasp blocked (box_1 ×8)"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "on",
+      "target": "block_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"on\",\"target\":\"block_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the blue block onto the orange block.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The gripper would hit the red box.",
+    "culprit": "box_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "grasp_collision:box_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "grasp_collision:box_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d1_b1/qwen.json"
+  }
+ }
+}

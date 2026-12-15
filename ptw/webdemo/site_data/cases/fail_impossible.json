@@ -1,0 +1,360 @@
+{
+ "slug": "fail_impossible",
+ "task_id": "s100105-F1-0944350892",
+ "cell": "fail_impossible",
+ "group_title": "Impossible task: RL tries anyway",
+ "drawn": "Randomly drawn from 13 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "infeasible",
+ "difficulty": null,
+ "instruction": "Move the white block to the middle of the table.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "orange",
+    "size": "small",
+    "pose": {
+     "x": 0.36,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "white",
+    "size": "medium",
+    "pose": {
+     "x": 0.54,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_3",
+    "category": "block",
+    "color": "black",
+    "size": "small",
+    "pose": {
+     "x": 0.26,
+     "y": 0.62,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "block_4",
+    "category": "block",
+    "color": "orange",
+    "size": "medium",
+    "pose": {
+     "x": -0.48,
+     "y": 0.56,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": 0.14,
+     "y": 0.14,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.14,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_2",
+    "category": "cup",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": -0.42,
+     "y": 0.18,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": []
+ },
+ "names": {
+  "block_1": "the small orange block",
+  "block_2": "the white block",
+  "block_3": "the black block",
+  "block_4": "the medium orange block",
+  "box_1": "the yellow box",
+  "cup_1": "the yellow cup",
+  "cup_2": "the purple cup"
+ },
+ "images": {
+  "user": "data/img/fail_impossible_user.jpg",
+  "top": "data/img/fail_impossible_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "out_of_reach",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"out_of_reach\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible/sft.json"
+  },
+  "grpo": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_3 to region left: pass with top_yaw135 at (-0.52, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 to region right: pass with top_yaw0 at (0.24, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "certified_fail",
+     "reason_code": "no_ik_pick",
+     "reason": "pick block_2: no IK solution for any of 8 grasps at its current pose"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_3",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black block to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the small orange block to the right side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the white block to the middle of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": 2,
+    "caption": "The arm cannot reach the white block.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible/grpo.json"
+  },
+  "qwen": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_ik_pick",
+     "reason": "pick block_2: no IK solution for any of 8 grasps at its current pose"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white block to the middle of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": 0,
+    "caption": "The arm cannot reach the white block.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_ik_pick"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_impossible/qwen.json"
+  }
+ },
+ "why_impossible": "Impossible: the arm can never reach the white block."
+}

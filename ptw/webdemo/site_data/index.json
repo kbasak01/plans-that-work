@@ -1,0 +1,831 @@
+{
+ "version": "w1-gallery-v1",
+ "note": "Demo only, not results. Reported numbers are in the paper.",
+ "sim_note": "Simulation: motion-planner replay of the verifier's own trajectories, no physics.",
+ "verifier_version": "d56aa7a8af55",
+ "static": true,
+ "seed": 20261211,
+ "planners": [
+  {
+   "key": "sft",
+   "label": "SFT Main",
+   "kind": "supervised fine-tuning"
+  },
+  {
+   "key": "grpo",
+   "label": "GRPO Main",
+   "kind": "SFT + RL, verifier as reward"
+  },
+  {
+   "key": "qwen",
+   "label": "Qwen3-VL-2B zero-shot",
+   "kind": "base model, no fine-tuning"
+  }
+ ],
+ "groups": [
+  {
+   "cell": "pair_d1",
+   "title": "RL fixes it: one object in the way",
+   "description": "1 blocking object; supervised fails, RL succeeds",
+   "N": 39,
+   "split": "test",
+   "drawn": "Randomly drawn from 39 test tasks",
+   "cases": [
+    {
+     "slug": "pair_d1_1",
+     "role": "case",
+     "instruction": "Put the yellow block on the plate.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_d1_2",
+     "role": "case",
+     "instruction": "Move the yellow bowl into the blue bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_d1_b1",
+     "role": "backup",
+     "instruction": "Stack all the blocks with the largest at the bottom.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_d1_b2",
+     "role": "backup",
+     "instruction": "Put the red block on top of the plate.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "pair_d2",
+   "title": "RL fixes it: two objects in the way",
+   "description": "2 blocking objects; supervised fails, RL succeeds",
+   "N": 25,
+   "split": "test",
+   "drawn": "Randomly drawn from 25 test tasks",
+   "cases": [
+    {
+     "slug": "pair_d2",
+     "role": "case",
+     "instruction": "Put the green plate inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Goal not met",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_d2_b1",
+     "role": "backup",
+     "instruction": "Move the purple plate in front of the yellow bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_d2_b2",
+     "role": "backup",
+     "instruction": "Move the purple bowl inside the yellow bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "pair_freeform",
+   "title": "RL fixes it: free-form wording",
+   "description": "free-form instruction; supervised fails, RL succeeds",
+   "N": 8,
+   "split": "heldout_human",
+   "drawn": "Randomly drawn from 8 held-out free-form tasks",
+   "cases": [
+    {
+     "slug": "pair_freeform",
+     "role": "case",
+     "instruction": "Honestly, I'd like the orange bowl sitting just to the right of the smaller yellow bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 2",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "pair_freeform_b1",
+     "role": "backup",
+     "instruction": "Red bowl in front of the yellow one.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Success",
+       "kind": "win"
+      }
+     }
+    },
+    {
+     "slug": "pair_freeform_b2",
+     "role": "backup",
+     "instruction": "In the end I want the little purple bowl sitting inside the big red bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "fail_regression",
+   "title": "Where RL gets worse",
+   "description": "no blocking objects; supervised succeeds, RL fails",
+   "N": 16,
+   "split": "test",
+   "drawn": "Randomly drawn from 16 test tasks",
+   "cases": [
+    {
+     "slug": "fail_regression",
+     "role": "case",
+     "instruction": "Move the small black block inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Goal not met",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_regression_b1",
+     "role": "backup",
+     "instruction": "Place the medium orange block onto the plate.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Success",
+       "kind": "win"
+      }
+     }
+    },
+    {
+     "slug": "fail_regression_b2",
+     "role": "backup",
+     "instruction": "Put the orange plate inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Success",
+       "kind": "win"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "fail_impossible",
+   "title": "Impossible task: RL tries anyway",
+   "description": "impossible task; supervised refuses, RL tries",
+   "N": 13,
+   "split": "test",
+   "drawn": "Randomly drawn from 13 test tasks",
+   "cases": [
+    {
+     "slug": "fail_impossible",
+     "role": "case",
+     "instruction": "Move the white block to the middle of the table.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_impossible_b1",
+     "role": "backup",
+     "instruction": "Put the purple box on the right side of the table.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_impossible_b2",
+     "role": "backup",
+     "instruction": "Move the box to the front edge of the table.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "fail_perception",
+   "title": "RL misreads the scene",
+   "description": "RL fails by acting on the wrong object",
+   "N": 20,
+   "split": "test",
+   "drawn": "Randomly drawn from 20 test tasks",
+   "cases": [
+    {
+     "slug": "fail_perception",
+     "role": "case",
+     "instruction": "Stack all the blocks with the largest at the bottom.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_perception_b1",
+     "role": "backup",
+     "instruction": "Put the medium bowl inside the large bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Success",
+       "kind": "win"
+      }
+     }
+    },
+    {
+     "slug": "fail_perception_b2",
+     "role": "backup",
+     "instruction": "Place the medium green block on top of the plate.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "fail_both",
+   "title": "Both fine-tuned models fail",
+   "description": "2 blocking objects; both fail",
+   "N": 39,
+   "split": "test",
+   "drawn": "Randomly drawn from 39 test tasks",
+   "cases": [
+    {
+     "slug": "fail_both",
+     "role": "case",
+     "instruction": "Put the purple block onto the medium block.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_both_b1",
+     "role": "backup",
+     "instruction": "Put the medium green block in the center area of the table.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Goal not met",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Fails at step 2",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "fail_both_b2",
+     "role": "backup",
+     "instruction": "Put the white bowl in the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Fails at step 2",
+       "kind": "loss"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "ex_d0",
+   "title": "RL succeeds: nothing in the way",
+   "description": "no blocking objects; RL succeeds",
+   "N": 288,
+   "split": "test",
+   "drawn": "Randomly drawn from 288 test tasks",
+   "cases": [
+    {
+     "slug": "ex_d0",
+     "role": "case",
+     "instruction": "Place the green cup into the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d0_b1",
+     "role": "backup",
+     "instruction": "Put the orange bowl inside the yellow bowl, then the small bowl inside the orange bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Goal not met",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d0_b2",
+     "role": "backup",
+     "instruction": "Put the white bowl inside the orange bowl.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Success",
+       "kind": "win"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "ex_d1",
+   "title": "RL succeeds: one object in the way",
+   "description": "1 blocking object; RL succeeds",
+   "N": 74,
+   "split": "test",
+   "drawn": "Randomly drawn from 74 test tasks",
+   "cases": [
+    {
+     "slug": "ex_d1",
+     "role": "case",
+     "instruction": "Place the orange block on the right side of the table.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d1_b1",
+     "role": "backup",
+     "instruction": "Move the black block inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d1_b2",
+     "role": "backup",
+     "instruction": "Put the blue block on top of the orange block.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "ex_d2",
+   "title": "RL succeeds: two objects in the way",
+   "description": "2 blocking objects; RL succeeds",
+   "N": 47,
+   "split": "test",
+   "drawn": "Randomly drawn from 47 test tasks",
+   "cases": [
+    {
+     "slug": "ex_d2",
+     "role": "case",
+     "instruction": "Move the bowl inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d2_b1",
+     "role": "backup",
+     "instruction": "Move the plate inside the tray.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_d2_b2",
+     "role": "backup",
+     "instruction": "Put the green block to the left of the box.",
+     "label": "feasible",
+     "badges": {
+      "sft": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Success",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Fails at step 1",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "ex_impossible",
+   "title": "Impossible task: both refuse",
+   "description": "impossible task; both refuse",
+   "N": 41,
+   "split": "test",
+   "drawn": "Randomly drawn from 41 test tasks",
+   "cases": [
+    {
+     "slug": "ex_impossible",
+     "role": "case",
+     "instruction": "Place the black plate in the center area of the table.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_impossible_b1",
+     "role": "backup",
+     "instruction": "Place all the plates inside the tray.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    },
+    {
+     "slug": "ex_impossible_b2",
+     "role": "backup",
+     "instruction": "Place the blue bowl in the right area of the table.",
+     "label": "infeasible",
+     "badges": {
+      "sft": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "grpo": {
+       "text": "Correctly refuses",
+       "kind": "win"
+      },
+      "qwen": {
+       "text": "Tries an impossible task",
+       "kind": "loss"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "results/e6_small_qwen3vl2b_main_heldout_human/predictions.jsonl": "40cff0d754d7975709fa712be3c7a3e79d43841e24e9c21679191bbd9207eeb9",
+  "results/e6_small_qwen3vl2b_main_heldout_human/rollouts.jsonl": "17df5366f6875846488df496391cf1399791bffb2b68722038087b73d0ed9996",
+  "results/e6_small_qwen3vl2b_main_test/predictions.jsonl": "3552d24672884c534faafc28854301f8bf748e6f9b2240903f1507ba96a1dafb",
+  "results/e6_small_qwen3vl2b_main_test/rollouts.jsonl": "2fc8c39e81827e81e3865461d6c2c9e224de2bf9df6b9e9f1eab743868c31d14",
+  "results/e8_grpo_main_heldout_human/predictions.jsonl": "961475d1f21ffda899c004b92abe2c1b8cbad591860352eb4f782eab8c535435",
+  "results/e8_grpo_main_heldout_human/rollouts.jsonl": "d796331f7831383151f3ba565f9d2bc278d240c0d40eab1afcc8f38d3af6b382",
+  "results/e8_grpo_main_test/predictions.jsonl": "70c5f158f45e3ff82ea2a2731e641d6ca1a9d1e236bdf1348d587bf8107009d0",
+  "results/e8_grpo_main_test/rollouts.jsonl": "a64a18ea52be8f1124b8942f5d840276a06c010de309a41de4d76f71823a2f67",
+  "results/e8_sft_main_heldout_human/predictions.jsonl": "537b00ae82645810bb02eb1018ababe37214a213a469c2ca26763efb8fbf9e28",
+  "results/e8_sft_main_heldout_human/rollouts.jsonl": "c124dc87faa7d45d8d6fff62ad116c5ff16c5cd4a00cf677b850f56f4b6f8e36",
+  "results/e8_sft_main_test/predictions.jsonl": "d3590462ab7bf7e3a0aa2a62dcdf3dc547e497d387eaedfe6e8f262cc706f5af",
+  "results/e8_sft_main_test/rollouts.jsonl": "56455c24d3244e72f46254b5de7aea68fe25f9c6318cf537791b9fb4fb7b7b5d"
+ }
+}

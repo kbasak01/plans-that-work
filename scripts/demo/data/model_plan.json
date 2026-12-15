@@ -1,0 +1,36 @@
+{
+ "task_id": "demo-F2",
+ "output": "{\"plan\":[{\"action\":\"move\",\"object\":\"box_1\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"on\",\"target\":\"block_2\"}},{\"action\":\"move\",\"object\":\"block_3\",\"destination\":{\"type\":\"on\",\"target\":\"block_1\"}}]}",
+ "plan": {
+  "plan": [
+   {
+    "action": "move",
+    "object": "box_1",
+    "destination": {
+     "type": "region",
+     "region": "left"
+    }
+   },
+   {
+    "action": "move",
+    "object": "block_1",
+    "destination": {
+     "type": "on",
+     "target": "block_2"
+    }
+   },
+   {
+    "action": "move",
+    "object": "block_3",
+    "destination": {
+     "type": "on",
+     "target": "block_1"
+    }
+   }
+  ]
+ },
+ "parse_error": null,
+ "stop_reason": "stop",
+ "model": "grpo_main_ckpt250_merged",
+ "prompt_variant": "main"
+}

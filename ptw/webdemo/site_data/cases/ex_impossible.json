@@ -1,0 +1,296 @@
+{
+ "slug": "ex_impossible",
+ "task_id": "s100012-F1-1125060447",
+ "cell": "ex_impossible",
+ "group_title": "Impossible task: both refuse",
+ "drawn": "Randomly drawn from 41 test tasks",
+ "role": "case",
+ "draw_index": 0,
+ "split": "test",
+ "label": "infeasible",
+ "difficulty": null,
+ "instruction": "Place the black plate in the center area of the table.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "green",
+    "size": "large",
+    "pose": {
+     "x": -0.34,
+     "y": 0.12,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "orange",
+    "size": "default",
+    "pose": {
+     "x": -0.24,
+     "y": 0.74,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_2",
+    "category": "box",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": 0.5,
+     "y": 0.54,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_1",
+    "category": "cup",
+    "color": "blue",
+    "size": "default",
+    "pose": {
+     "x": -0.12,
+     "y": 0.66,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "cup_2",
+    "category": "cup",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.06,
+     "y": 0.14,
+     "z": 0.0,
+     "yaw": 135.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "black",
+    "size": "default",
+    "pose": {
+     "x": 0.44,
+     "y": 0.22,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_2",
+    "category": "plate",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": 0.24,
+     "y": 0.54,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": 0.04,
+     "y": 0.34,
+     "z": 0.0,
+     "yaw": 45.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.34,
+     "y": 0.36,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "block_1": "the green block",
+  "box_1": "the orange box",
+  "box_2": "the purple box",
+  "cup_1": "the blue cup",
+  "cup_2": "the yellow cup",
+  "plate_1": "the black plate",
+  "plate_2": "the yellow plate",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_impossible_user.jpg",
+  "top": "data/img/ex_impossible_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "no_space",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"no_space\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible/sft.json"
+  },
+  "grpo": {
+   "outcome": "refused",
+   "goal_met": false,
+   "refused": true,
+   "refusal_reason": "no_space",
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [],
+   "plan": [],
+   "raw_text": "{\"infeasible\":{\"reason\":\"no_space\"}}",
+   "plain": {
+    "steps": [],
+    "summary": "Refuses: the task is impossible.",
+    "failed_at": null,
+    "caption": null
+   },
+   "badge": {
+    "text": "Correctly refuses",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": true,
+     "parse_ok": true,
+     "actions": [],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible/grpo.json"
+  },
+  "qwen": {
+   "outcome": "refusal_error",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "refusal_error",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move plate_1 in tray_1: pass with edge_yaw0 at (-0.38, 0.36, yaw 0) on tray_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the black plate into the tray.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Tries an impossible task.",
+    "failed_at": null,
+    "caption": "The task is impossible, but the model tries anyway.",
+    "culprit": null
+   },
+   "badge": {
+    "text": "Tries an impossible task",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_impossible/qwen.json"
+  }
+ },
+ "why_impossible": "Impossible: there is not enough free space for the black plate."
+}

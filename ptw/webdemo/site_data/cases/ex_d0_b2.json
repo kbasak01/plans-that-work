@@ -1,0 +1,333 @@
+{
+ "slug": "ex_d0_b2",
+ "task_id": "s100101-F3-0998433848",
+ "cell": "ex_d0",
+ "group_title": "RL succeeds: nothing in the way",
+ "drawn": "Randomly drawn from 288 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d0",
+ "instruction": "Put the white bowl inside the orange bowl.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "white",
+    "size": "small",
+    "pose": {
+     "x": 0.0,
+     "y": 0.4,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "purple",
+    "size": "large",
+    "pose": {
+     "x": -0.46,
+     "y": 0.22,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "orange",
+    "size": "large",
+    "pose": {
+     "x": -0.42,
+     "y": 0.44,
+     "z": 0.0,
+     "yaw": 45.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.22,
+     "y": 0.06,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.12,
+     "y": 0.28,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": 0.4,
+     "y": 0.38,
+     "z": 0.0,
+     "yaw": 45.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.12,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "bowl_1": "the white bowl",
+  "bowl_2": "the purple bowl",
+  "bowl_3": "the orange bowl",
+  "box_1": "the yellow box",
+  "plate_1": "the yellow plate",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/ex_d0_b2_user.jpg",
+  "top": "data/img/ex_d0_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in bowl_3: pass with top_yaw0 at (-0.42, 0.44, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white bowl into the orange bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in bowl_3: pass with top_yaw0 at (-0.42, 0.44, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white bowl into the orange bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_1 in bowl_3: pass with top_yaw0 at (-0.42, 0.44, yaw 45) on bowl_3"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "bowl_3"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"bowl_3\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white bowl into the orange bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/ex_d0_b2/qwen.json"
+  }
+ }
+}

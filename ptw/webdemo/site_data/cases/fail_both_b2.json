@@ -1,0 +1,387 @@
+{
+ "slug": "fail_both_b2",
+ "task_id": "s100101-F1-1813845745",
+ "cell": "fail_both",
+ "group_title": "Both fine-tuned models fail",
+ "drawn": "Randomly drawn from 39 test tasks",
+ "role": "backup",
+ "draw_index": 2,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d2",
+ "instruction": "Put the white bowl in the tray.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "white",
+    "size": "small",
+    "pose": {
+     "x": 0.0,
+     "y": 0.4,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "purple",
+    "size": "large",
+    "pose": {
+     "x": -0.44,
+     "y": 0.44,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_3",
+    "category": "bowl",
+    "color": "orange",
+    "size": "large",
+    "pose": {
+     "x": -0.12,
+     "y": 0.6,
+     "z": 0.025,
+     "yaw": 0.0
+    },
+    "support": "plate_1"
+   },
+   {
+    "id": "box_1",
+    "category": "box",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.22,
+     "y": 0.06,
+     "z": 0.0,
+     "yaw": 90.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "yellow",
+    "size": "default",
+    "pose": {
+     "x": -0.12,
+     "y": 0.6,
+     "z": 0.005,
+     "yaw": 0.0
+    },
+    "support": "tray_1"
+   }
+  ],
+  "fixtures": [
+   {
+    "id": "laptop_1",
+    "category": "laptop",
+    "pose": {
+     "x": 0.4,
+     "y": 0.38,
+     "z": 0.0,
+     "yaw": 45.0
+    }
+   },
+   {
+    "id": "tray_1",
+    "category": "tray",
+    "pose": {
+     "x": -0.12,
+     "y": 0.6,
+     "z": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ },
+ "names": {
+  "bowl_1": "the white bowl",
+  "bowl_2": "the purple bowl",
+  "bowl_3": "the orange bowl",
+  "box_1": "the yellow box",
+  "plate_1": "the yellow plate",
+  "laptop_1": "the laptop",
+  "tray_1": "the tray"
+ },
+ "images": {
+  "user": "data/img/fail_both_b2_user.jpg",
+  "top": "data/img/fail_both_b2_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "placement_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place bowl_3: no placement behind bowl_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_3",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_3\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_1\"}},{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange bowl behind the white bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the white bowl into the tray.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "There is no free spot behind the white bowl.",
+    "culprit": "bowl_3"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b2/sft.json"
+  },
+  "grpo": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "placement_feasibility",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move bowl_3 to region left: pass with top_yaw0 at (-0.32, 0.28, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "certified_fail",
+     "reason_code": "no_candidate",
+     "reason": "place plate_1: no placement in region right"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_3",
+     "destination": {
+      "type": "region",
+      "region": "left"
+     }
+    },
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "region",
+      "region": "right"
+     }
+    },
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "in",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_3\",\"destination\":{\"type\":\"region\",\"region\":\"left\"}},{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"region\",\"region\":\"right\"}},{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"in\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the orange bowl to the left side of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the yellow plate to the right side of the table.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the white bowl into the tray.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 1,
+    "caption": "There is no free spot on the right side of the table.",
+    "culprit": "plate_1"
+   },
+   "badge": {
+    "text": "Fails at step 2",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "certified_fail",
+       "no_candidate"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b2/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "goal_interpretation",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "role_forbidden:bowl on tray",
+     "reason": "place bowl_1: tray_1 cannot receive bowl_1 with `on` (bowl on tray)"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "bowl_1",
+     "destination": {
+      "type": "on",
+      "target": "tray_1"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"bowl_1\",\"destination\":{\"type\":\"on\",\"target\":\"tray_1\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white bowl onto the tray.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The tray cannot hold the white bowl.",
+    "culprit": "bowl_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "role_forbidden:bowl on tray"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "role_forbidden:bowl on tray"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/fail_both_b2/qwen.json"
+  }
+ }
+}

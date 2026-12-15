@@ -1,0 +1,409 @@
+{
+ "slug": "pair_d2_b1",
+ "task_id": "s100082-F1-0227425416",
+ "cell": "pair_d2",
+ "group_title": "RL fixes it: two objects in the way",
+ "drawn": "Randomly drawn from 25 test tasks",
+ "role": "backup",
+ "draw_index": 1,
+ "split": "test",
+ "label": "feasible",
+ "difficulty": "d2",
+ "instruction": "Move the purple plate in front of the yellow bowl.",
+ "instruction_source": "grammar",
+ "scene": {
+  "objects": [
+   {
+    "id": "block_1",
+    "category": "block",
+    "color": "green",
+    "size": "small",
+    "pose": {
+     "x": -0.44,
+     "y": 0.44,
+     "z": 0.02,
+     "yaw": 0.0
+    },
+    "support": "plate_1"
+   },
+   {
+    "id": "block_2",
+    "category": "block",
+    "color": "white",
+    "size": "large",
+    "pose": {
+     "x": -0.44,
+     "y": 0.44,
+     "z": 0.06,
+     "yaw": 0.0
+    },
+    "support": "block_1"
+   },
+   {
+    "id": "bowl_1",
+    "category": "bowl",
+    "color": "white",
+    "size": "medium",
+    "pose": {
+     "x": 0.18,
+     "y": 0.66,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "bowl_2",
+    "category": "bowl",
+    "color": "yellow",
+    "size": "large",
+    "pose": {
+     "x": -0.04,
+     "y": 0.52,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_1",
+    "category": "plate",
+    "color": "purple",
+    "size": "default",
+    "pose": {
+     "x": -0.44,
+     "y": 0.44,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   },
+   {
+    "id": "plate_2",
+    "category": "plate",
+    "color": "green",
+    "size": "default",
+    "pose": {
+     "x": 0.32,
+     "y": 0.44,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "support": "table"
+   }
+  ],
+  "fixtures": []
+ },
+ "names": {
+  "block_1": "the green block",
+  "block_2": "the white block",
+  "bowl_1": "the white bowl",
+  "bowl_2": "the yellow bowl",
+  "plate_1": "the purple plate",
+  "plate_2": "the green plate"
+ },
+ "images": {
+  "user": "data/img/pair_d2_b1_user.jpg",
+  "top": "data/img/pair_d2_b1_top.jpg"
+ },
+ "planners": {
+  "sft": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:block_1",
+     "reason": "pick block_1: covered by block_2"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "relative",
+      "relation": "behind",
+      "anchor": "bowl_2"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "relative",
+      "relation": "right_of",
+      "anchor": "bowl_1"
+     }
+    },
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"behind\",\"anchor\":\"bowl_2\"}},{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"relative\",\"relation\":\"right_of\",\"anchor\":\"bowl_1\"}},{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the green block behind the yellow bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     },
+     {
+      "text": "Move the white block to the right of the white bowl.",
+      "mark": "skipped",
+      "symbol": "–"
+     },
+     {
+      "text": "Move the purple plate in front of the yellow bowl.",
+      "mark": "skipped",
+      "symbol": "–"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The green block cannot be picked up: the white block is on top of it.",
+    "culprit": "block_2"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:block_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d2_b1/sft.json"
+  },
+  "grpo": {
+   "outcome": "success",
+   "goal_met": true,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": null,
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_2 to region center: pass with top_yaw45 at (0.10, 0.52, yaw 0) on table"
+    },
+    {
+     "index": 1,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move block_1 to region center: pass with top_yaw45 at (0.12, 0.44, yaw 0) on table"
+    },
+    {
+     "index": 2,
+     "outcome": "pass",
+     "reason_code": "pass",
+     "reason": "move plate_1 in_front_of bowl_2: pass with edge_yaw0 at (-0.18, 0.28, yaw 0) on table"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "block_2",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    },
+    {
+     "action": "move",
+     "object": "block_1",
+     "destination": {
+      "type": "region",
+      "region": "center"
+     }
+    },
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"block_2\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}},{\"action\":\"move\",\"object\":\"block_1\",\"destination\":{\"type\":\"region\",\"region\":\"center\"}},{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the white block to the middle of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the green block to the middle of the table.",
+      "mark": "pass",
+      "symbol": "✓"
+     },
+     {
+      "text": "Move the purple plate in front of the yellow bowl.",
+      "mark": "pass",
+      "symbol": "✓"
+     }
+    ],
+    "summary": "Every step is feasible and the goal is met.",
+    "failed_at": null,
+    "caption": null,
+    "culprit": null
+   },
+   "badge": {
+    "text": "Success",
+    "kind": "win"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ],
+      [
+       "pass",
+       "pass"
+      ]
+     ],
+     "goal_met": true
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d2_b1/grpo.json"
+  },
+  "qwen": {
+   "outcome": "plan_failure",
+   "goal_met": false,
+   "refused": false,
+   "refusal_reason": null,
+   "parse_ok": true,
+   "taxonomy": "ordering",
+   "verdicts": [
+    {
+     "index": 0,
+     "outcome": "certified_fail",
+     "reason_code": "covered:plate_1",
+     "reason": "pick plate_1: covered by block_1"
+    }
+   ],
+   "plan": [
+    {
+     "action": "move",
+     "object": "plate_1",
+     "destination": {
+      "type": "relative",
+      "relation": "in_front_of",
+      "anchor": "bowl_2"
+     }
+    }
+   ],
+   "raw_text": "{\"plan\":[{\"action\":\"move\",\"object\":\"plate_1\",\"destination\":{\"type\":\"relative\",\"relation\":\"in_front_of\",\"anchor\":\"bowl_2\"}}]}",
+   "plain": {
+    "steps": [
+     {
+      "text": "Move the purple plate in front of the yellow bowl.",
+      "mark": "fail",
+      "symbol": "✗"
+     }
+    ],
+    "summary": "Fails.",
+    "failed_at": 0,
+    "caption": "The purple plate cannot be picked up: the green block is on top of it.",
+    "culprit": "block_1"
+   },
+   "badge": {
+    "text": "Fails at step 1",
+    "kind": "loss"
+   },
+   "desktop": {
+    "status": "agree",
+    "desktop": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:plate_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "scored": {
+     "refused": false,
+     "parse_ok": true,
+     "actions": [
+      [
+       "certified_fail",
+       "covered:plate_1"
+      ]
+     ],
+     "goal_met": false
+    },
+    "verifier_version": "d56aa7a8af55"
+   },
+   "traj": "data/traj/pair_d2_b1/qwen.json"
+  }
+ }
+}
