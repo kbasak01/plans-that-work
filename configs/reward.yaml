@@ -1,0 +1,9 @@
+# GRPO reward.
+version: v1
+success: 1.0
+alpha: 0.3           # partial credit multiplier on max(0, phi_exec - phi0) for failed plans on feasible tasks
+beta: 0.3            # penalty for refusing a feasible task (reward = -beta)
+correct_refusal: 1.0
+plan_on_impossible: 0.0
+unparseable: -0.2
+binary_ablation: false   # binary reward ablation; true -> alpha = 0

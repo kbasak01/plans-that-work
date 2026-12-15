@@ -1,0 +1,51 @@
+# Object geometry. Boxes: size [x, y, z] in the object's frame. Cylinders: radius, height.
+# Masses are for the quasi-static stability rule only.
+version: v1
+
+colors: [red, green, blue, yellow, orange, purple, white, black]
+heldout_colors: [pink, cyan]        # reserved, not used in train/dev/test
+
+categories:
+  block:
+    shape: box
+    movable: true
+    sizes:
+      small:  {size: [0.040, 0.040, 0.040], mass: 0.05}
+      medium: {size: [0.050, 0.050, 0.050], mass: 0.09}
+      large:  {size: [0.060, 0.060, 0.060], mass: 0.15}
+  cup:
+    shape: cylinder
+    movable: true
+    sizes:
+      default: {radius: 0.040, height: 0.090, mass: 0.12}
+  bowl:
+    shape: cylinder        # collision shape: open cylinder; nesting uses insertion_depth
+    movable: true
+    sizes:
+      small:  {radius: 0.055, height: 0.050, mass: 0.10}
+      medium: {radius: 0.075, height: 0.060, mass: 0.15}
+      large:  {radius: 0.095, height: 0.070, mass: 0.20}
+    insertion_depth:       # z of the smaller bowl's bottom above the larger bowl's bottom
+      small_in_medium: 0.012
+      small_in_large: 0.012
+      medium_in_large: 0.014
+  plate:
+    shape: cylinder
+    movable: true
+    sizes:
+      default: {radius: 0.110, height: 0.020, mass: 0.25}
+  box:
+    shape: box
+    movable: true
+    sizes:
+      default: {size: [0.120, 0.100, 0.140], mass: 0.30}
+  tray:
+    shape: tray
+    movable: false
+    sizes:
+      default: {outer: [0.340, 0.260, 0.040], inner: [0.300, 0.220], floor_height: 0.005, mass: 1.0}
+  laptop:
+    shape: box
+    movable: false
+    sizes:
+      default: {size: [0.320, 0.220, 0.020], mass: 1.5}

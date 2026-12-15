@@ -1,0 +1,3 @@
+# Keep the web demo files byte-exact on checkout: the page's CSP pins the hash of its inline import map.
+ptw/webdemo/static/** -text
+ptw/webdemo/site_data/** -text

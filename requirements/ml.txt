@@ -1,0 +1,21 @@
+# Pinned ML stack used for every training and evaluation run.
+# trl 1.19.0 accepts vllm 0.23.0–0.34.x; vllm 0.34.0 pins torch 2.14.0 and transformers >=5.16.1,<5.23.0.
+-e .
+torch==2.14.0
+vllm==0.34.0
+transformers==5.22.2
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+datasets>=4.7.0
+qwen-vl-utils==0.0.14
+python-dotenv>=1.0
+anthropic==2.17.0
+wandb
+pytest>=8
+ruff>=0.6
+# Renderer; same pins as requirements/dev.txt.
+pyrender2==0.2.2
+PyOpenGL==3.1.10
+trimesh==5.2.2
+pyglet==2.1.19

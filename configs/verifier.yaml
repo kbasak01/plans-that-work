@@ -1,0 +1,56 @@
+# Verifier configuration.
+# User frame: x to the user's right, y away from the user, z up. Meters, degrees.
+version: v1
+
+table:
+  x_min: -0.60
+  x_max: 0.60
+  y_min: 0.00     # user edge
+  y_max: 0.80     # robot edge
+  z: 0.0
+
+robot:
+  base: {x: 0.0, y: 0.88, z: 0.0, yaw: -90}   # base just beyond the far edge, facing the user
+  home: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]   # panda_arm joint values
+
+regions:            # axis-aligned rectangles, [x_min, x_max, y_min, y_max]
+  left:      [-0.56, -0.20, 0.14, 0.56]
+  center:    [-0.16,  0.16, 0.14, 0.56]
+  right:     [ 0.20,  0.56, 0.14, 0.56]
+  user_edge: [-0.56,  0.56, 0.02, 0.12]
+
+thresholds:
+  on_vertical: 0.01          # a's bottom within this of b's top
+  nested_center: 0.01
+  nested_depth: 0.01         # tolerance on the predefined insertion depth
+  at_margin: 0.01
+  relation_gap: 0.03         # x_min(a) >= x_max(b) + gap, etc.
+  relation_lateral: 0.15     # |y_a - y_b| <= this for left/right; |x_a - x_b| for front/behind
+  relative_max_edge_gap: 0.15
+  stability_inset: 0.01
+  rest_on_surface: 0.003     # "rests directly on the table / tray floor" (tray floor is 0.005 above table)
+  contact_tolerance: 0.001   # contact or penetration <= 1 mm is not a collision
+
+candidates:
+  table_grid_spacing: 0.02
+  table_yaws: [0, 45, 90, 135]
+  tray_grid_spacing: 0.02
+  tray_yaws: [0, 90]
+  on_offsets: [[0.0, 0.0], [0.01, 0.0], [-0.01, 0.0], [0.0, 0.01], [0.0, -0.01]]
+  grasps:
+    default: {type: top, yaws: [0, 45, 90, 135, 180, 225, 270, 315]}
+    cup: {type: side_and_top, side_yaws: [0, 45, 90, 135, 180, 225, 270, 315], top_yaws: [0, 45, 90, 135, 180, 225, 270, 315]}
+    plate: {type: edge, yaws: [0, 90, 180, 270]}
+
+budget:
+  mtc_max_pairs: 20
+  mtc_max_seconds: 10.0
+  recheck_seconds: 60.0      # evaluation-time recheck of unresolved actions
+
+plan:
+  max_actions: 12
+
+seeding:
+  ik_seeds: 24               # 8 base seeds + elbow/q2 variants
+  ik_pose_quantum: 0.001     # meters, for memoization keys
+  planner_seed_salt: "ptw-v1"

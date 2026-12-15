@@ -1,0 +1,10 @@
+-e .
+ruff>=0.6
+anthropic==2.17.0
+# Renderer: pyrender2 keeps the import name `pyrender` and works with numpy 2; headless over EGL.
+pyrender2==0.2.2
+PyOpenGL==3.1.10
+trimesh==5.2.2
+pyglet==2.1.19
+# Result figures
+matplotlib==3.11.2

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ptw"
+version = "1.0.0"
+description = "Plans That Work: a vision-language task planner trained with motion-planner rewards"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["numpy>=1.26", "shapely>=2.0", "jsonschema>=4.20", "pyyaml>=6.0", "pillow>=10"]
+
+[tool.setuptools.packages.find]
+include = ["ptw*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
