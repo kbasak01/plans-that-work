@@ -1,0 +1,47 @@
+# Rows of results/metrics.json, results/tables/ and results/figures/.
+#
+#   python scripts/eval/make_tables.py --rows configs/eval/rows.yaml --out results/metrics.json \
+#       --tables results/tables --figures results/figures
+#
+# Each row dir holds rollouts.jsonl and metrics.json from ptw.eval.score, and the host_*.txt of the scoring job.
+# A row dir is "<dir>" or {dir: <dir>, rollouts: <path>, metrics: <path>, subset: <task-id file>}; paths are relative
+# to the repository root. A null role is reported as pending. Set `tasks:` to the exported split files.
+# Optional per split: `tasks_sha256` (the tasks file must have this sha256) and `require_instruction_source`.
+
+primary_split: test
+heldout_splits: [heldout_large, heldout_human]
+
+splits:
+  test:
+    tasks: data/test.jsonl
+    rows:
+      zs_small: results/zs_small_test
+      zs_large: results/zs_large_test
+      large_feedback: {dir: results/large_feedback_test, subset: results/feedback_subset.json}   # 250-task subset
+      sft_main: results/sft_main_test
+      grpo_main: results/grpo_main_test
+      sft_blind: results/sft_blind_test
+      sft_privileged: results/sft_privileged_test
+
+  heldout_large:
+    tasks: data/heldout_large.jsonl
+    rows:
+      zs_small: results/zs_small_heldout_large
+      zs_large: results/zs_large_heldout_large
+      large_feedback: null
+      sft_main: results/sft_main_heldout_large
+      grpo_main: results/grpo_main_heldout_large
+      sft_blind: results/sft_blind_heldout_large
+      sft_privileged: results/sft_privileged_heldout_large
+
+  heldout_human:
+    tasks: data/heldout_human.jsonl
+    require_instruction_source: llm_freeform
+    rows:
+      zs_small: results/zs_small_heldout_human
+      zs_large: results/zs_large_heldout_human
+      large_feedback: null
+      sft_main: results/sft_main_heldout_human
+      grpo_main: results/grpo_main_heldout_human
+      sft_blind: results/sft_blind_heldout_human
+      sft_privileged: results/sft_privileged_heldout_human
