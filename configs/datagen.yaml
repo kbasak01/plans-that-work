@@ -1,0 +1,39 @@
+# Benchmark generation.
+version: v1
+families: [F1_clear_and_place, F2_stack, F3_nest]
+impossible_share: 0.15
+objects_per_scene: [4, 8]
+heldout_objects_per_scene: [9, 10]
+tasks_per_scene: 4
+max_scramble_moves: 12
+scramble_lengths: [1, 2, 3, 4, 6, 8]
+splits:            # scenes per split; tasks = scenes x tasks_per_scene
+  train: 1500
+  dev: 100
+  test: 300
+  heldout_large_scenes: 50
+  heldout_human: 50
+generation_order: [dev, test, heldout_large_scenes, heldout_human, train]
+difficulty_rule: >
+  d0: the goal moves alone pass in some order with no extra move.
+  d1: exactly one measured dependency (a goal move certified-fails in the initial scene and passes after one
+      blocker move).
+  d2: two or more measured dependencies where resolving one changes whether the other is needed or possible.
+render:
+  size: 512
+  format: jpeg
+  quality: 92
+seed: 20261204
+# Base scene sampler (ptw/gen/scenes.py): every movable rests on the table; stacks, nests and tray contents are
+# planted later by reverse construction.
+scene_sampler:
+  tray_prob: 0.7          # P(tray_1 present); fixtures are placed first, anywhere fully on the table (reach not required)
+  laptop_prob: 0.5        # P(laptop_1 present); laptop yaw uniform over verifier candidates.table_yaws
+  tray_yaws: [0, 90]      # tray yaw, uniform
+  clearance: 0.01         # m, min distance between any two footprints at sampling time (keeps scenes from jamming)
+  max_place_tries: 200    # random grid cells tried per object before its content is resampled
+  max_content_resamples: 5  # content resamples per object before a full restart (new positions for every item)
+  max_restarts: 20        # full restarts per scene before giving up (raises)
+  min_pickable: 2         # at least this many movables pass the pick-side static check
+  # An F2 slot guarantees >= 2 distinct block sizes, an F3 slot >= 2 distinct bowl sizes; "any" is a plain draw.
+  family_shares: {F2: 0.333, F3: 0.333, any: 0.334}
