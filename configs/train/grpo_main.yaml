@@ -1,0 +1,63 @@
+# GRPO, main input variant. One GPU serves vLLM, one trains; the job's CPUs run the verifier pool.
+#   python -m ptw.train.grpo --config configs/train/grpo_main.yaml --phase K --socket S --output-dir $G/runs/grpo_main
+run_name: grpo_main
+variant: main                     # blind | main | privileged
+base_model: ${G}/models/sft_main_merged   # merged SFT model (ptw.train.merge)
+dataset: ${G}/data/train.jsonl
+dev_dataset: ${G}/data/dev.jsonl
+output_dir: ${G}/runs/grpo_main
+seed: 0
+allow_dev: false
+
+lora: {r: 32, alpha: 64, dropout: 0.05, bias: none,
+       target: language_model_attention_and_mlp}   # vision tower frozen
+
+grpo:
+  num_generations: 8
+  prompts_per_step: 32
+  per_device_train_batch_size: 8  # 8 x 32 = 256 completions = 32 prompts x 8 generations
+  gradient_accumulation_steps: 32
+  max_completion_length: 384
+  temperature: 1.0
+  beta: 0.02
+  learning_rate: 1.0e-5
+  lr_scheduler_type: constant
+  loss_type: grpo
+  scale_rewards: group
+  mask_truncated_completions: false # a truncated completion is unparseable (reward -0.2) and stays in the loss
+  bf16: true
+  gradient_checkpointing: true
+
+pilot:                            # short run against the real pool to measure step time and memory (--pilot)
+  steps: 20
+  dataset: ${G}/data/train.jsonl
+  allow_dev: false
+  output_dir: ${G}/runs/grpo_main_pilot
+
+phases:
+  steps_per_phase: 50             # each job runs whole phases, then exits at a checkpoint
+  total_steps: 250
+  difficulty_weights_init: {d0: 0.2, d1: 0.4, d2: 0.4}   # share of the feasible tasks in phase 0
+  reweight_by_signal_share: true  # later phases: weights follow the previous phase's share of groups with signal
+  difficulty_weight_floor: 0.1
+
+vllm:
+  mode: server
+  port: 8000
+  gpu_memory_utilization: 0.85
+  max_model_len: 4096
+
+verifier:
+  socket: /tmp/ptw.sock           # the job passes --socket
+  workers: 12
+  clients: 4                      # pool connections held by the trainer (groups in flight)
+  concurrency: 8
+  pool_timeout_s: auto            # per verify_group: mtc budget x max actions x waves + margin; a late group is masked
+  pool_timeout_margin_s: 60
+  pool_fail_steps: 3              # consecutive steps with a pool error -> checkpoint and exit 69
+  masked_share_alert: 0.05
+
+checkpoint:
+  every_steps: 25
+  keep: 3
+  stop_before_walltime_minutes: 25   # matches slurm --signal=B:USR1@1500

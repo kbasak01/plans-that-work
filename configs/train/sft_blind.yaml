@@ -1,0 +1,26 @@
+# SFT, blind input variant (16 GB GPU).
+#   python -m ptw.train.sft --config configs/train/sft_blind.yaml --out $G/runs/sft_blind --resume
+run_name: sft_blind
+variant: blind                            # object list only, no images
+base_model: Qwen/Qwen3-VL-2B-Instruct
+dataset: ${G}/data/sft/train_sft.jsonl          # train split with the shortest verified plan as the target
+repair_dataset: ${G}/data/repair/train_repair.jsonl   # optional
+dev_dataset: ${G}/data/dev.jsonl
+seed: 0
+allow_dev: false
+
+lora: {r: 32, alpha: 64, dropout: 0.05, bias: none,
+       target: language_model_attention_and_mlp}   # vision tower frozen
+epochs: 2
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8             # 4 x 8 = 32 sequences per optimizer step
+max_length: 4096
+bf16: true
+gradient_checkpointing: true
+sample_among_shortest_plans: true
+save_steps: 25
+save_total_limit: 3
+dataloader_num_workers: 2
