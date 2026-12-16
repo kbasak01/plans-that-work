@@ -54,9 +54,7 @@ different set, a 250-task subset of the test split (205 feasible tasks). On that
 table above. `large_feedback` is the feedback loop on its 250-task subset.*
 
 These results hold for the verifier's fixed placement policy, at the kinematic and static-placement level, for one
-training seed. All metrics are in `results/metrics.json`, and all tables are in `results/tables/`. The results were
-scored with verifier version `d56aa7a8af55`. The released verifier differs from it only in comments, but the version
-is a hash of the verifier's configs and source files, so the released code reports a different one.
+training seed. All metrics are in `results/metrics.json`, and all tables are in `results/tables/`. 
 
 ## Demo
 
